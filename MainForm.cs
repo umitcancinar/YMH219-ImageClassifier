@@ -158,14 +158,6 @@ public sealed class MainForm : Form
             ShowImage(dialog.FileName);
             _selectedPath = dialog.FileName;
             ClearPrediction();
-            if (_classifier.IsReady)
-            {
-                PredictSelected();
-            }
-            else
-            {
-                ShowStatus("Görüntü gösterildi. Tahmin için önce modeli eğitin.", error: false);
-            }
         }
         catch (Exception ex)
         {
@@ -173,6 +165,24 @@ public sealed class MainForm : Form
             ClearPrediction();
             ShowStatus(ex.Message, error: true);
             MessageBox.Show(this, ex.Message, "Görüntü açılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (!_classifier.IsReady)
+        {
+            ShowStatus("Görüntü gösterildi. Tahmin için önce modeli eğitin.", error: false);
+            return;
+        }
+
+        try
+        {
+            PredictSelected();
+        }
+        catch (Exception ex)
+        {
+            ClearPrediction();
+            ShowStatus(ex.Message, error: true);
+            MessageBox.Show(this, ex.Message, "Tahmin başarısız", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -198,7 +208,16 @@ public sealed class MainForm : Form
             ShowStatus("Eğitim bitti. Bir görüntü seçip tahmin alabilirsiniz.", error: false);
             if (_selectedPath is not null)
             {
-                PredictSelected();
+                try
+                {
+                    PredictSelected();
+                }
+                catch (Exception ex)
+                {
+                    ClearPrediction();
+                    ShowStatus(ex.Message, error: true);
+                    MessageBox.Show(this, ex.Message, "Tahmin başarısız", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
         catch (Exception ex)

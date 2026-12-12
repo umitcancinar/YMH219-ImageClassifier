@@ -47,12 +47,15 @@ Transfer öğrenme omurgası MobileNetV2'dir. Eğitim CPU'da çalışır; ayrı 
 - İki sınıfın skorları da listelenir
 - Olmayan dosya, geçersiz görüntü ve eksik model için hata iletisi verilir
 
+## Windows doğrulaması
+
+12 Aralık 2026 tarihinde Windows x64 Release derlemesi geçti. **Modeli eğit** düğmesi MobileNetV2 modelini eğitip kaydedilen modeli yeniden yükledi. Eğitimde kullanılmayan daire_01.png görüntüsü daire olarak sınıflandırıldı. Arayüzde tahmin ve iki sınıfın skoru gösterildi. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144324)
+
 ## Ekran görüntüleri
 
-Bu bölüm kasıtlı olarak boş. Uygulama bu bilgisayarda çalıştırılmadığı için görüntü üretilmedi ve sahte dosya konulmadı. Windows'ta çalıştırdıktan sonra en az iki ekran görüntüsünü ekleyin:
+![Eğitim öncesi ana pencere](docs/screenshots/01-ana-pencere.png)
 
-1. `docs/screenshots/01-ana-pencere.png` — görüntü seçilmeden önceki ana pencere (henüz yok)
-2. `docs/screenshots/02-tahmin.png` — PictureBox, tahmin edilen etiket ve güven skoru (henüz yok)
+![Doğrulama görüntüsünün daire tahmini ve sınıf skorları](docs/screenshots/02-tahmin.png)
 
 ## Bilinen sınırlamalar / geliştirme notları
 
@@ -61,4 +64,3 @@ Bu bölüm kasıtlı olarak boş. Uygulama bu bilgisayarda çalıştırılmadı�
 - İlk eğitim internet ister. Ağırlık inmezse eğitim hata verir.
 - Veri seti küçüktür; doğrulama kümesi her sınıftan birkaç görüntüdür.
 - Üretilen `models/image-classifier.zip`, `models/labels.txt` ve `models/workspace/` depoya konmaz.
-- Ekran görüntüleri henüz eklenmedi.

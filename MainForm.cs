@@ -153,10 +153,15 @@ public sealed class MainForm : Form
             return;
         }
 
+        SelectImage(dialog.FileName);
+    }
+
+    private void SelectImage(string path)
+    {
         try
         {
-            ShowImage(dialog.FileName);
-            _selectedPath = dialog.FileName;
+            ShowImage(path);
+            _selectedPath = path;
             ClearPrediction();
         }
         catch (Exception ex)

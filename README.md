@@ -6,8 +6,8 @@ Model Visual Studio Model Builder ile değil, `ClassifierTrainer` içindeki ML.N
 
 ## Öğrenci
 
-- Ad Soyad:
-- Öğrenci Numarası:
+- Ad Soyad: Ümitcan Çinar
+- Öğrenci Numarası: 250541009
 
 ## Kullanılan teknoloji / NuGet paketleri
 
